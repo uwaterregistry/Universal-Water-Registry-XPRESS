@@ -41,7 +41,7 @@ Please use the live site for current figures, since project counts, volumes and 
 | Registry | https://www.uwaterregistry.io/ |
 | Marketplace | https://uwrxpress.uwaterregistry.io/ |
 | Credit unit | RoU |
-| Registered projects | [N, as of date] |
+| Registered projects | [50, as of 21/10/2026] |
 | Credit retirement | Recorded on the UWR public ledger |
 | Related token project | MitiW, https://www.miti-x.io/ (separate from retirement on UWR XPRESS) |
 | Social | https://x.com/MitiX1582085 |
@@ -50,8 +50,8 @@ Please use the live site for current figures, since project counts, volumes and 
 
 | Repository | What it holds |
 |---|---|
-| [repo name] | [One-line description, for example per-project pages and data for UWR XPRESS] |
+| [https://www.uwaterregistry.io/RouListing] | [Projects that have been issued water credits and latest actions per project ID and data for UWR XPRESS] |
 
 ## Contact
 
-[email]
+[info@uwaterregistry.io]
