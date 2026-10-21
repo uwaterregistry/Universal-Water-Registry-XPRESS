@@ -1,4 +1,4 @@
-# Universal-Water-Registry-UWR-
+# Universal-Water-Registry-XPRESS-
 
 UWR is a registry for verified water stewardship projects. Project proponents register rainwater harvesting, groundwater recharge, wastewater recycling and similar projects. Approved verifiers review them, and verified credits (RoUs) are issued with serial numbers and recorded on a public ledger.
 
