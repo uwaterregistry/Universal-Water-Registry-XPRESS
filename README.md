@@ -54,4 +54,4 @@ Please use the live site for current figures, since project counts, volumes and 
 
 ## Contact
 
-[info@uwaterregistry.io]
+info@uwaterregistry.io
