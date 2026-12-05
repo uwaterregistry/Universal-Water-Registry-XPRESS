@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UWR LinkedIn Corporate Water Stewardship Lead",
+  "type": "object",
+  "required": ["company_name", "pipeline_stage", "fit_score", "sources"],
+  "properties": {
+    "company_name": {"type": "string"},
+    "company_website": {"type": "string", "format": "uri"},
+    "country": {"type": "string"},
+    "sector": {"type": "string"},
+    "account_priority": {"enum": ["A", "B", "C"]},
+    "pipeline_stage": {
+      "enum": [
+        "target_account", "researched", "buyer_role_identified", "draft_ready",
+        "human_approved_sent", "connected", "engaged", "qualified",
+        "project_shortlist_shared", "proposal_requested", "buyer_reviewing",
+        "purchase_initiated_by_buyer", "retirement_confirmed",
+        "closed_won", "closed_lost", "nurture", "do_not_contact"
+      ]
+    },
+    "water_stewardship_signals": {"type": "array", "items": {"type": "string"}},
+    "buyer_roles": {"type": "array", "items": {"type": "string"}},
+    "fit_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "fit_score_rationale": {"type": "string"},
+    "recommended_project_types": {"type": "array", "items": {"type": "string"}},
+    "matched_uwr_project_ids": {"type": "array", "items": {"type": "string"}},
+    "outreach_draft": {"type": "string"},
+    "human_review_status": {"enum": ["not_reviewed", "approved", "rejected"]},
+    "outreach_sent_by_human": {"type": "boolean", "default": false},
+    "recipient_opt_out": {"type": "boolean", "default": false},
+    "last_contacted_at": {"type": ["string", "null"], "format": "date-time"},
+    "next_action": {"type": "string"},
+    "next_action_due": {"type": ["string", "null"], "format": "date"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "description"],
+        "properties": {
+          "url": {"type": "string", "format": "uri"},
+          "description": {"type": "string"},
+          "checked_at": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}
