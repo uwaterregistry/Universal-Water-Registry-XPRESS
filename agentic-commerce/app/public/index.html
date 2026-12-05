@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-agent project discovery for UWR XPRESS water stewardship credits.">
+  <title>UWR XPRESS | Agentic Project Discovery</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#102b35;background:#f3f7f7}
+    *{box-sizing:border-box}body{margin:0}.top{background:#063b49;color:white;padding:26px max(22px,calc((100% - 1120px)/2))}
+    .brand{font-size:13px;letter-spacing:.16em;font-weight:700;color:#9ce1d5}.top h1{margin:12px 0 6px;font-size:clamp(25px,4vw,38px)}.top p{margin:0;color:#d1e5e7;max-width:760px;line-height:1.55}
+    main{max-width:1120px;margin:28px auto;padding:0 20px}.notice{background:#fff8e8;border:1px solid #f0d99c;padding:12px 15px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:18px}
+    .panel{background:white;border:1px solid #dce7e8;border-radius:14px;padding:18px;box-shadow:0 4px 18px #153b440a}
+    form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}input{min-width:0;padding:12px;border:1px solid #cbd9dc;border-radius:8px;font:inherit}button{border:0;border-radius:8px;background:#087d79;color:white;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#e6f1f0;color:#075c59}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px;color:#526970;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .project{background:white;border:1px solid #dce7e8;border-radius:12px;padding:16px}.project h3{font-size:17px;margin:0 0 8px}.muted{color:#5d7278;font-size:13px;line-height:1.5}.pill{display:inline-block;background:#e9f4f2;color:#12635d;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:700;margin-bottom:10px}
+    .facts{display:flex;gap:18px;margin:14px 0}.facts strong{display:block;font-size:17px}.facts small{color:#6c8085}.empty{padding:34px;text-align:center;color:#647a80}.foot{font-size:12px;color:#71848a;margin:24px 0}.detail{margin-top:14px;background:#f5f9f9;border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+    @media(max-width:700px){form{grid-template-columns:1fr 1fr}form input:first-child{grid-column:1/-1}form button{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="brand">UNIVERSAL WATER REGISTRY · XPRESS</div><h1>Water stewardship, agent-ready.</h1><p>Discover UWR XPRESS projects and inspect source-backed project information through a human-readable interface or an AI-agent connection.</p></header>
+<main>
+  <div class="notice"><strong>Discovery prototype:</strong> this app is read-only. It does not accept payments, connect wallets, reserve credits or complete retirements. Project prices and availability must be revalidated by UWR's authorised checkout before any transaction.</div>
+  <section class="panel">
+    <form id="search">
+      <input id="q" placeholder="Search projects or keywords" aria-label="Search projects">
+      <input id="activity" placeholder="Activity type" aria-label="Activity type">
+      <input id="country" placeholder="Country" aria-label="Country">
+      <button type="submit">Search projects</button>
+    </form>
+  </section>
+  <div class="meta"><span id="status">Connect to the UWR-approved API to load current listings.</span><button class="secondary" id="refresh" type="button">Refresh</button></div>
+  <section class="grid" id="results"><div class="panel empty">No live project data has been loaded. Configure the approved API endpoint to begin.</div></section>
+  <p class="foot">Official marketplace: <a href="https://uwrxpress.uwaterregistry.io/ProjectListing" target="_blank" rel="noreferrer">UWR XPRESS Project Listing</a> · Agent protocol: MCP · Gateway mode: read-only</p>
+</main>
+<script>
+const form=document.querySelector("#search"), results=document.querySelector("#results"), statusEl=document.querySelector("#status");
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function value(obj,...keys){for(const k of keys)if(obj?.[k]!==undefined&&obj[k]!==null&&obj[k]!=="")return String(obj[k]);return "Not provided"}
+function render(items){
+ results.replaceChildren();
+ if(!items.length){results.append(el("div","panel empty","No projects matched this search."));return}
+ for(const p of items){
+  const card=el("article","project"), title=el("h3","",value(p,"title","project_name","name"));
+  card.append(el("span","pill",value(p,"activity","project_type")),title);
+  card.append(el("div","muted",value(p,"country","location")+" · UWR ID "+value(p,"project_id","uwr_id")));
+  const facts=el("div","facts");
+  const available=el("div");available.append(el("strong","",value(p,"available_rous","available_quantity","available_ro_us")));available.append(el("small","","Available RoUs"));
+  const price=el("div");price.append(el("strong","",value(p,"unit_price","price")));price.append(el("small","","Listed price"));
+  facts.append(available,price);card.append(facts);
+  const btn=el("button","secondary","Inspect authoritative details");btn.type="button";
+  btn.addEventListener("click",()=>inspect(value(p,"project_id","uwr_id"),card));card.append(btn);
+  const link=p.detail_url||p.listing_url;if(link){const a=el("a","muted","Open source listing");a.href=link;a.target="_blank";a.rel="noreferrer";a.style.display="block";a.style.marginTop="12px";card.append(a)}
+  results.append(card);
+ }
+}
+async function load(){
+ statusEl.textContent="Loading current projects from the configured UWR API…";
+ try{const params=new URLSearchParams({q:document.querySelector("#q").value,activity:document.querySelector("#activity").value,country:document.querySelector("#country").value});
+  const r=await fetch("/api/projects?"+params);const data=await r.json();if(!r.ok)throw new Error(data.error||"API request failed");
+  render(data.items||[]);statusEl.textContent=(data.items||[]).length+" projects returned · source: "+(data.source?.system||"UWR API")+" · retrieved "+(data.source?.retrieved_at||"timestamp not supplied");
+ }catch(e){results.replaceChildren(el("div","panel empty","Live data unavailable: "+e.message));statusEl.textContent="Not connected to a verified live catalogue."}
+}
+async function inspect(id,card){
+ const old=card.querySelector(".detail");if(old)old.remove();
+ const detail=el("div","detail","Fetching current project detail…");card.append(detail);
+ try{const r=await fetch("/api/projects/"+encodeURIComponent(id));const data=await r.json();if(!r.ok)throw new Error(data.error||"Detail request failed");
+  detail.textContent=JSON.stringify(data,null,2);
+ }catch(e){detail.textContent="Detail unavailable: "+e.message}
+}
+form.addEventListener("submit",e=>{e.preventDefault();load()});document.querySelector("#refresh").addEventListener("click",load);
+</script>
+</body>
+</html>
