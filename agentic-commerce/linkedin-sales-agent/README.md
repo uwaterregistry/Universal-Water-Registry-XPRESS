@@ -2,6 +2,7 @@
 
 **Product focus:** UWR Rainwater Offset Units (RoUs) and UWR XPRESS corporate purchases/retirements.  
 **Campaign platform:** LinkedIn.  
+**Market scope:** Worldwide — multinational and domestic corporate buyers across all regions, subject to local legal, privacy and platform requirements.  
 **Primary campaign:** “Your water responsibility doesn't end at your factory gate.”
 
 ## Purpose
