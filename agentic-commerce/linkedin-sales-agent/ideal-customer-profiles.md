@@ -18,9 +18,13 @@ Find organisations that can credibly support voluntary water stewardship beyond 
 | 2 | Infrastructure and utilities | Catchment and community water programmes | CSR, environment, sustainability |
 | 3 | Banks, insurers and professional services | Financing, supply-chain influence and employee/community programmes | ESG, responsible investment, CSR |
 
-## Geography strategy
+## Worldwide geography strategy
 
-Start with India, prioritising companies with water-intensive facilities or supply chains in water-stressed regions. Expand to multinational companies with India operations and global sustainability programmes. International prospecting should be based on documented water exposure and procurement relevance, not broad assumptions.
+Prospect worldwide across Asia-Pacific, the Middle East, Europe, Africa, North America and Latin America. Include both multinational groups and domestic/regional companies. Prioritise accounts based on documented water intensity, basin or site-level water risk, supply-chain exposure, public stewardship commitments and a plausible procurement pathway—not simply company size or geography.
+
+For each account, identify the relevant operating country, facility or sourcing region and, where evidence permits, the watershed or basin context. Do not assume a global corporate commitment applies equally to every site. Match buyers to UWR projects only where the project's location, activity, evidence, vintage, availability and claim suitability are relevant to the buyer's stated objectives.
+
+Localise research and outreach to the market: record the country, preferred business language where publicly evident, local currency and relevant privacy/marketing requirements. Do not infer personal language preferences or collect unnecessary personal data. Treat cross-border claims, reporting and procurement requirements as matters for the buyer's own legal and sustainability review.
 
 ## Account scoring
 
