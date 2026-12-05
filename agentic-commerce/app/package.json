@@ -4,10 +4,12 @@
   "private": true,
   "description": "Read-only UWR XPRESS project discovery app and MCP server",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "web": "node src/web.js",
-    "mcp": "node src/mcp.js"
+    "web": "node --env-file-if-exists=.env src/web.js",
+    "mcp": "node --env-file-if-exists=.env src/mcp.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
