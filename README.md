@@ -50,7 +50,7 @@ Please use the live site for current figures, since project counts, volumes and 
 
 | Repository | What it holds |
 |---|---|
-| https://www.uwaterregistry.io/RouListing] | [Projects that have been issued water credits and latest actions per project ID and data for UWR XPRESS] |
+| https://www.uwaterregistry.io/RouListing| [Projects that have been issued water credits and latest actions per project ID and data for UWR XPRESS] |
 
 ## Contact
 
