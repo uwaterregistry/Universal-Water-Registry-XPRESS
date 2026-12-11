@@ -1,1 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Water Credits</title>
+<meta name="claude:search" content="A student-friendly tool to estimate your yearly water footprint, choose verified UWR water credit projects, hand off to UWR XPRESS checkout, and sign a personal water stewardship pledge card. Similar to a footprint calculator plus a credit marketplace guide.">
+<style>
+:root{--bg:#f3f8fb;--card:#fff;--ink:#0d2b3a;--mute:#5b7684;--line:#d5e3ea;--brand:#0a7ea4;--brand2:#0f4c75;--acc:#f2b84b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a24;--card:#10293a;--ink:#e6f2f8;--mute:#8fb0c1;--line:#21435a;--brand:#4cc3ea;--brand2:#2a7fb0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1a24;--card:#10293a;--ink:#e6f2f8;--mute:#8fb0c1;--line:#21435a;--brand:#4cc3ea;--brand2:#2a7fb0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.step h2{font-size:18px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.n{background:var(--brand);color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+select,input[type=text],input[type=range]{width:100%}
+select,input[type=text]{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{accent-color:var(--brand)}
+.val{float:right;color:var(--brand);font-weight:700}
+.big{font-size:34px;font-weight:800;color:var(--brand);line-height:1.1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:90px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.chip[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--bg));font-weight:700}
+.proj{display:block;width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;margin:8px 0}
+.proj[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+.proj b{display:block}.proj small{color:var(--mute)}
+.pill{float:right;background:var(--acc);color:#2b2000;border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
+.btn{display:inline-block;background:var(--brand2);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:disabled{opacity:.45;cursor:default}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.sum div{background:var(--bg);border-radius:12px;padding:10px}.sum span{display:block;color:var(--mute);font-size:13px}.sum strong{font-size:20px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+canvas{width:100%;border-radius:14px;border:1px solid var(--line);display:block;touch-action:none;background:#fff}
+#pad{height:120px;margin:8px 0;cursor:crosshair}
+.hide{display:none}
+</style></head>
+<body><main>
+<h1>Campus Water Credits</h1>
+<p class="sub">Estimate your yearly water footprint, then support verified water stewardship projects in a few taps. One credit (ROU) = 1,000 litres.</p>
 
+<section class="step"><h2><span class="n">1</span>Estimate your footprint</h2>
+<p class="hint">Quick student-life estimate. It is a rough guide, not the official UWR calculator.</p>
+<label for="diet">What do you usually eat?</label>
+<select id="diet"><option value="1800">Vegan</option><option value="2500" selected>Vegetarian</option><option value="3500">Mixed (some meat)</option><option value="4800">Meat-heavy</option></select>
+<label>Shower time per day <span class="val" id="vSh">8 min</span></label><input type="range" id="sh" min="2" max="25" value="8">
+<label>Laundry loads per week <span class="val" id="vLa">2</span></label><input type="range" id="la" min="0" max="8" value="2">
+<label>New clothes per month <span class="val" id="vCl">2</span></label><input type="range" id="cl" min="0" max="12" value="2">
+<label>Bottled water per day <span class="val" id="vBo">1</span></label><input type="range" id="bo" min="0" max="6" value="1">
+<p style="margin:18px 0 0" class="hint">Your estimated footprint</p>
+<div class="big"><span id="fp">0</span> L / year</div>
+<p class="hint" id="fpRou" style="margin-top:4px"></p></section>
+
+<section class="step"><h2><span class="n">2</span>Choose how much to support</h2>
+<p class="hint">Start small. Even a month of your footprint helps projects become self-sustaining.</p>
+<div class="row" id="share"></div>
+<label>Credits (ROUs) <span class="val" id="vRou">0</span></label><input type="range" id="rou" min="1" max="100" value="1">
+<label>Pick a project</label><div id="plist"></div></section>
+
+<section class="step"><h2><span class="n">3</span>Buy and retire</h2>
+<div class="sum"><div><span>Credits</span><strong id="sRou">0</strong></div><div><span>Water supported</span><strong id="sL">0 L</strong></div><div><span>Price each</span><strong id="sP">INR 0</strong></div><div><span>Total</span><strong id="sT">INR 0</strong></div></div>
+<p class="hint">Split with your hostel mates: <b id="split"></b> each for a group of <select id="grp" style="width:auto;display:inline-block;padding:4px"><option>1</option><option>2</option><option>4</option><option selected>5</option><option>10</option></select></p>
+<a class="btn" id="go" target="_blank" rel="noopener">Open project on UWR XPRESS</a>
+<p class="note">Checkout happens on UWR XPRESS with PayPal or Google Pay. Credits are retired right after purchase, and you receive a certificate by email linking to the UWR registry. Set the quantity there to match the credits above. Prices are set by the project owners and may change.</p>
+<button class="btn alt" id="done" style="margin-top:10px">I have completed checkout</button></section>
+
+<section class="step hide" id="s4"><h2><span class="n">4</span>Sign your stewardship card</h2>
+<p class="hint">A personal pledge card to share. It is not the official certificate, which arrives by email.</p>
+<label for="nm">Your name</label><input type="text" id="nm" maxlength="40" placeholder="Your name">
+<label>Sign below</label><canvas id="pad" width="640" height="240"></canvas>
+<button class="btn alt" id="clr">Clear signature</button>
+<canvas id="card" width="1080" height="660" style="margin-top:16px" aria-label="Your water stewardship pledge card"></canvas>
+<p class="note">Screenshot the card to share it.</p></section>
+</main>
+<script>
+var P=[
+{n:"Borewell Recharge, SUMUL Dairy (Gujarat, India)",p:5,a:20000,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=dmkzTE1wZXlVeWRPUXpHUE9UOThyUT09"},
+{n:"Rainwater Harvesting via Farm Ponds (Banaskantha, India)",p:2.75,a:14546,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=NVFFOVFpOVUyUG1wVEdzUlM0c1BXZz09"},
+{n:"Wastewater Recycling, Kunnankalpalayam CETP (Tamil Nadu)",p:20,a:10000,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=eGlUbW5sQjA0dVlQSTJURW9lazFkQT09"},
+{n:"Artificial Lake Groundwater Recharge (Ichhapore, India)",p:46,a:2360,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=L0JBNWtiR2djTE9GcCtpWHhSSTltdz09"},
+{n:"New Rain Resort Rainwater Harvesting (Kiambu, Kenya)",p:40,a:5634,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=allEY1RDMHNtakdIT2RiUGZScnZSUT09"},
+{n:"Rainwater Cisterns by ACAATINGA (Brazil)",p:40,a:500,u:"https://uwrxpress.uwaterregistry.io/ProjectListing/Details?id=QUtsbmpkWjh3VVRvcTV3VVp0bHUyZz09"}];
+var $=function(i){return document.getElementById(i)},fmt=function(x){return Math.round(x).toLocaleString("en-IN")};
+var fp=0,sel=0,rou=1,sgn=false,drawn=false;
+function calc(){
+ var d=+$("diet").value,sh=+$("sh").value,la=+$("la").value,cl=+$("cl").value,bo=+$("bo").value;
+ $("vSh").textContent=sh+" min";$("vLa").textContent=la;$("vCl").textContent=cl;$("vBo").textContent=bo;
+ fp=d*365+sh*9*365+la*50*52+cl*12*2500+bo*2*365;
+ $("fp").textContent=fmt(fp);$("fpRou").textContent="About "+fmt(fp/1000)+" credits would cover a full year.";
+ shares();upd();}
+function shares(){var el=$("share");el.innerHTML="";[["1 month",1/12],["Semester",.5],["Full year",1]].forEach(function(s){
+ var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed","false");b.textContent=s[0]+" ("+fmt(Math.max(1,fp*s[1]/1000))+")";
+ b.onclick=function(){setRou(Math.max(1,Math.round(fp*s[1]/1000)));};el.appendChild(b);});}
+function setRou(v){rou=Math.min(v,P[sel].a);$("rou").max=Math.max(100,Math.min(P[sel].a,Math.ceil(fp/1000)));if(rou>$("rou").max)$("rou").max=rou;$("rou").value=rou;upd();}
+function plist(){var el=$("plist");el.innerHTML="";P.forEach(function(p,i){var b=document.createElement("button");b.className="proj";b.setAttribute("aria-pressed",i==sel);
+ b.innerHTML="<span class='pill'>INR "+p.p.toFixed(2)+"</span><b>"+p.n+"</b><small>"+fmt(p.a)+" credits available</small>";
+ b.onclick=function(){sel=i;plist();setRou(rou);};el.appendChild(b);});}
+function upd(){var p=P[sel];rou=Math.min(rou,p.a);var t=rou*p.p;
+ $("vRou").textContent=fmt(rou);$("sRou").textContent=fmt(rou);$("sL").textContent=fmt(rou*1000)+" L";$("sP").textContent="INR "+p.p.toFixed(2);$("sT").textContent="INR "+fmt(t);
+ $("split").textContent="INR "+(t/+$("grp").value).toFixed(2);$("go").href=p.u;
+ Array.prototype.forEach.call($("share").children,function(c){c.setAttribute("aria-pressed","false")});
+ if(!$("s4").classList.contains("hide"))card();}
+["diet","sh","la","cl","bo"].forEach(function(i){$(i).oninput=calc});
+$("rou").oninput=function(){rou=+this.value;upd()};$("grp").onchange=upd;
+$("done").onclick=function(){$("s4").classList.remove("hide");card();$("s4").scrollIntoView({behavior:"smooth"})};
+$("nm").oninput=card;
+var pad=$("pad"),pc=pad.getContext("2d"),dn=false;
+function pos(e){var r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]}
+pc.lineWidth=5;pc.lineCap="round";pc.strokeStyle="#0f4c75";
+pad.onpointerdown=function(e){dn=true;drawn=true;var p=pos(e);pc.beginPath();pc.moveTo(p[0],p[1]);pad.setPointerCapture(e.pointerId)};
+pad.onpointermove=function(e){if(!dn)return;var p=pos(e);pc.lineTo(p[0],p[1]);pc.stroke();card()};
+pad.onpointerup=function(){dn=false;card()};
+$("clr").onclick=function(){pc.clearRect(0,0,pad.width,pad.height);drawn=false;card()};
+function card(){var c=$("card"),x=c.getContext("2d"),W=c.width,H=c.height,p=P[sel];
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0f4c75");g.addColorStop(1,"#0a9cc4");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle="rgba(255,255,255,.08)";for(var i=0;i<3;i++){x.beginPath();x.arc(W-100-i*140,H+40,200+i*90,0,7);x.fill();}
+ x.fillStyle="#fff";x.textAlign="left";
+ x.font="600 28px system-ui,sans-serif";x.fillText("WATER STEWARDSHIP PLEDGE",70,95);
+ x.font="800 64px system-ui,sans-serif";x.fillText(($("nm").value||"Your name"),70,200);
+ x.font="400 30px system-ui,sans-serif";x.fillText("is supporting water stewardship with",70,255);
+ x.fillStyle="#f2b84b";x.font="800 120px system-ui,sans-serif";x.fillText(fmt(rou*1000)+" L",70,380);
+ x.fillStyle="#fff";x.font="400 28px system-ui,sans-serif";
+ var t=fmt(rou)+" verified UWR water credits via "+p.n;wrap(x,t,70,435,700,38);
+ x.font="400 24px system-ui,sans-serif";x.fillText(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),70,H-50);
+ x.fillStyle="#fff";x.fillRect(W-420,H-250,350,150);
+ if(drawn)x.drawImage(pad,W-410,H-245,330,124);
+ x.fillStyle="#fff";x.font="400 20px system-ui,sans-serif";x.fillText("Signature",W-420,H-70);}
+function wrap(x,t,px,py,mw,lh){var w=t.split(" "),l="";w.forEach(function(s){var q=l+s+" ";if(x.measureText(q).width>mw&&l){x.fillText(l,px,py);py+=lh;l=s+" "}else l=q});x.fillText(l,px,py)}
+plist();calc();
+</script></body></html>
